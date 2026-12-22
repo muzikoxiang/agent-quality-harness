@@ -1,0 +1,78 @@
+=== Scripted Agent regression ===
+Retrieval backend: char_ngram_tfidf
+PASS revenue 
+PASS growth 
+PASS margin 
+PASS missing_report 
+PASS divide_by_zero 
+PASS lookup_route 
+PASS retrieval 
+PASS retrieval_full_index 
+PASS unsupported_number 
+PASS uncomputed_metric 
+PASS wrong_metric_citation 
+PASS malformed_args 
+PASS invalid_json 
+PASS unauthorized 
+PASS fabricated_citation 
+PASS dependency_violation 
+PASS loop_budget 
+PASS tool_budget 
+PASS model_timeout 
+PASS invalid_final 
+20/20 passed; tool protocol success 26/30
+=== TF-IDF retrieval regression ===
+PASS bc_latest ['BC-2025', 'BC-2024', 'LJ-2025']
+PASS bc_previous ['BC-2024', 'BC-2025', 'LJ-2024']
+PASS yf_income ['YF-2025', 'LJ-2025', 'BC-2025']
+PASS lj_zero ['LJ-2024', 'LJ-2025', 'BC-2024']
+PASS two_periods ['BC-2024', 'BC-2025']
+PASS filter_year ['BC-2025']
+PASS missing_year []
+PASS missing_company []
+8/8 passed; Recall@1=0.917; Recall@3=1.000; MRR@3=1.000
+=== Unit tests ===
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_equivalent_lookup_routes_both_pass (test_evaluate.EvaluatorTests.test_equivalent_lookup_routes_both_pass) ... ok
+test_explicit_retrieval_rejects_exact_lookup_only (test_evaluate.EvaluatorTests.test_explicit_retrieval_rejects_exact_lookup_only) ... ok
+test_explicit_retrieval_rejects_wrong_hit_even_if_exact_lookup_answers (test_evaluate.EvaluatorTests.test_explicit_retrieval_rejects_wrong_hit_even_if_exact_lookup_answers) ... ok
+test_full_index_case_uses_injected_backend (test_evaluate.EvaluatorTests.test_full_index_case_uses_injected_backend) ... ok
+test_full_index_rejects_filtered_search (test_evaluate.EvaluatorTests.test_full_index_rejects_filtered_search) ... ok
+test_growth_mixed_lookup_routes (test_evaluate.EvaluatorTests.test_growth_mixed_lookup_routes) ... ok
+test_wrong_answer_fails (test_evaluate.EvaluatorTests.test_wrong_answer_fails) ... ok
+test_wrong_tool_result_fails_even_with_scripted_correct_answer (test_evaluate.EvaluatorTests.test_wrong_tool_result_fails_even_with_scripted_correct_answer) ... ok
+test_tool_call_round_trip (test_model_http.TransportTest.test_tool_call_round_trip) ... ok
+test_cancel_before_next_model_call (test_retrieval.RetrievalTests.test_cancel_before_next_model_call) ... ok
+test_labeled_gate (test_retrieval.RetrievalTests.test_labeled_gate) ... ok
+test_metadata_filter_does_not_leak (test_retrieval.RetrievalTests.test_metadata_filter_does_not_leak) ... ok
+test_search_then_calculate (test_retrieval.RetrievalTests.test_search_then_calculate) ... ok
+test_tool_parameter_limit (test_retrieval.RetrievalTests.test_tool_parameter_limit) ... ok
+test_demo_unknown_query_is_explicit (test_server.ServerTests.test_demo_unknown_query_is_explicit) ... ok
+test_overload_and_nonblocking_event_loop (test_server.ServerTests.test_overload_and_nonblocking_event_loop) ... ok
+test_query_and_metrics (test_server.ServerTests.test_query_and_metrics) ... ok
+test_retrieval_tool_reached_via_http (test_server.ServerTests.test_retrieval_tool_reached_via_http) ... ok
+test_sse_events (test_server.ServerTests.test_sse_events) ... ok
+test_validation (test_server.ServerTests.test_validation) ... ok
+test_context_limits (test_sessions.SessionTests.test_context_limits) ... ok
+test_failed_turn_not_persisted (test_sessions.SessionTests.test_failed_turn_not_persisted) ... ok
+test_follow_up_and_isolation (test_sessions.SessionTests.test_follow_up_and_isolation) ... ok
+test_restart_recovers_history (test_sessions.SessionTests.test_restart_recovers_history) ... ok
+test_same_session_conflict_other_session_allowed (test_sessions.SessionTests.test_same_session_conflict_other_session_allowed) ... ok
+test_stale_citations_rejected (test_sessions.SessionTests.test_stale_citations_rejected) ... ok
+test_stream_persists_before_result (test_sessions.SessionTests.test_stream_persists_before_result) ... ok
+test_transaction_rollback (test_sessions.SessionTests.test_transaction_rollback) ... ok
+test_unknown_session_and_stateless_query (test_sessions.SessionTests.test_unknown_session_and_stateless_query) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.725s
+
+OK
+=== Local HTTP demo session evaluation ===
+PASS first_company {'revenue': 125}
+PASS other_company {'profit_margin': 10}
+PASS follow_up_a {'profit_margin': 16}
+PASS follow_up_b {'profit_margin': 10}
+PASS history_a
+PASS history_b
+6/6 passed
